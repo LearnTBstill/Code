@@ -2,57 +2,180 @@
 #include<iostream>
 #include<string>
 #include<vector>
+#include<functional>
+#include<random>
+#include<ctime>
 using namespace std;
 
-//count_if
-//内置
-class Greater20{
-    public:
-    bool operator()(int val){
-        return val>20;
-    }
-};
-void test1(){
-    vector<int> v;
-    v.push_back(20);v.push_back(20);v.push_back(40);v.push_back(40);v.push_back(30);v.push_back(10);
-    //统计大于20数的个数
-    int num=count_if(v.begin(),v.end(),Greater20());
-    cout<<num<<endl;//3
-}
+//
 
-//自定义
-class Person{
-    public:
-    Person(string name,int age){
-        this->name=name;
-        this->age=age;
-    }
-    bool operator()(const Person& p){
-        return this->age==p.age;
-    }
-    string name;
-    int age;
-};
-class AgeGreater20{
-    public:
-    bool operator()(const Person& p){
-        return p.age>20;
-    }
-};
-void test2(){
-    vector<Person> v;
-    Person p1("张",20);v.push_back(p1);Person p4("唐",20);v.push_back(p4);
-    Person p2("李",50);v.push_back(p2);Person p5("王",10);v.push_back(p5);
-    Person p3("周",10);v.push_back(p3);Person p6("秦",30);v.push_back(p6);
-    //统计大于20岁人员个数
-    int num=count_if(v.begin(),v.end(),AgeGreater20());
-    cout<<num<<endl;//2
-}
 
-int main(){
-    test1();
-    test2();
-}
+
+
+
+
+
+
+
+
+// //reverse
+// class MyPrint{
+//     public:
+//     bool operator()(int val){
+//         cout<<val<<" ";
+//     }
+// };
+// int main(){
+//     vector<int> v;
+//     for(int i=1;i<6;i+=2){
+//         v.push_back(i);
+//     }
+//     for_each(v.begin(),v.end(),MyPrint());//1 3 5
+
+//     reverse(v.begin(),v.end());
+//     for_each(v.begin(),v.end(),MyPrint());//5 3 1
+// }
+
+
+
+
+
+
+
+
+
+// //merge
+// class MyPrint{
+//     public:
+//     bool operator()(int val){
+//         cout<<val<<" ";
+//     }
+// };
+// int main(){
+//     vector<int> v1;vector<int> v2;
+//     for(int i=0;i<5;i++){
+//         v1.push_back(i);
+//         v2.push_back(i+1);
+//     }
+
+//     vector<int> Tar;
+//     Tar.resize(v1.size()+v2.size());
+//     merge(v1.begin(),v1.end(),v2.begin(),v2.end(),Tar.begin());
+//     for_each(Tar.begin(),Tar.end(),MyPrint());//0 1 1 2 2 3 3 4 4 5
+// }
+
+
+
+
+
+
+
+
+
+// //shuffle
+// class MyPrint{
+//     public:
+//     bool operator()(int val){
+//         cout<<val<<" ";
+//     }
+// };
+// int main(){
+//     vector<int> v;
+//     for(int i=0;i<10;i++){
+//         v.push_back(i);
+//     }
+
+//     mt19937 rng(time(0));
+//     shuffle(v.begin(),v.end(),rng);
+//     for_each(v.begin(),v.end(),MyPrint());
+// }
+
+
+
+
+
+
+
+
+// //sort
+// class MyPrint{
+//     public:
+//     bool operator()(int val){
+//         cout<<val<<" ";
+//     }
+// };
+// int main(){
+//     vector<int> v;
+//     v.push_back(9);v.push_back(8);v.push_back(5);
+//     sort(v.begin(),v.end());
+//     for_each(v.begin(),v.end(),MyPrint());//5 8 9
+//     cout<<endl;
+
+//     //改降序
+//     sort(v.begin(),v.end(),greater<int>());
+//     for_each(v.begin(),v.end(),MyPrint());//9 8 5
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+// //count_if
+// //内置
+// class Greater20{
+//     public:
+//     bool operator()(int val){
+//         return val>20;
+//     }
+// };
+// void test1(){
+//     vector<int> v;
+//     v.push_back(20);v.push_back(20);v.push_back(40);v.push_back(40);v.push_back(30);v.push_back(10);
+//     //统计大于20数的个数
+//     int num=count_if(v.begin(),v.end(),Greater20());
+//     cout<<num<<endl;//3
+// }
+
+// //自定义
+// class Person{
+//     public:
+//     Person(string name,int age){
+//         this->name=name;
+//         this->age=age;
+//     }
+//     bool operator()(const Person& p){
+//         return this->age==p.age;
+//     }
+//     string name;
+//     int age;
+// };
+// class AgeGreater20{
+//     public:
+//     bool operator()(const Person& p){
+//         return p.age>20;
+//     }
+// };
+// void test2(){
+//     vector<Person> v;
+//     Person p1("张",20);v.push_back(p1);Person p4("唐",20);v.push_back(p4);
+//     Person p2("李",50);v.push_back(p2);Person p5("王",10);v.push_back(p5);
+//     Person p3("周",10);v.push_back(p3);Person p6("秦",30);v.push_back(p6);
+//     //统计大于20岁人员个数
+//     int num=count_if(v.begin(),v.end(),AgeGreater20());
+//     cout<<num<<endl;//2
+// }
+
+// int main(){
+//     test1();
+//     test2();
+// }
 
 
 
