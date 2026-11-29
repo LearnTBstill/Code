@@ -18,6 +18,132 @@ using namespace std;
 
 
 
+
+// class MyPrint{
+//     public:
+//     bool operator()(int val){
+//         cout<<val<<" ";
+//     }
+// };
+// //swap
+// int main(){
+//     vector<int> v1;vector<int> v2;
+//     for(int i=1;i<4;i++){
+//         v1.push_back(i);v2.push_back(i+100);
+//     }
+//     for_each(v1.begin(),v1.end(),MyPrint());//1 2 3
+//     cout<<endl;
+//     for_each(v2.begin(),v2.end(),MyPrint());//101 102 103
+
+//     //交换后
+//     swap(v1,v2);
+//     for_each(v1.begin(),v1.end(),MyPrint());//101 102 103
+//     cout<<endl;
+//     for_each(v2.begin(),v2.end(),MyPrint());//1 2 3
+// }
+
+
+
+
+
+
+
+
+// class MyPrint{
+//     public:
+//     bool operator()(int val){
+//         cout<<val<<" ";
+//     }
+// };
+
+// //replace_if
+// class Myreplace{
+//     public:
+//     bool operator()(int val){
+//         return val>30;
+//     }
+// };
+// int main(){
+//     vector<int> v;
+//     v.push_back(20); v.push_back(35);v.push_back(37);v.push_back(25);v.push_back(30);
+//     for_each(v.begin(),v.end(),MyPrint());//20 35 37 25 30
+//     cout<<endl;
+
+//     //将大于30的都替换为300
+//     replace_if(v.begin(),v.end(),Myreplace(),3000);
+//     for_each(v.begin(),v.end(),MyPrint());//20 3000 3000 25 30
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// class MyPrint{
+//     public:
+//     bool operator()(int val){
+//         cout<<val<<" ";
+//     }
+// };
+
+// //replace
+// int main(){
+//     vector<int> v;
+//     v.push_back(2); v.push_back(3);v.push_back(3);
+//     for_each(v.begin(),v.end(),MyPrint());//2 3 3
+
+//     replace(v.begin(),v.end(),3,1);
+//     for_each(v.begin(),v.end(),MyPrint());//2 1 1
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// class MyPrint{
+//     public:
+//     bool operator()(int val){
+//         cout<<val<<" ";
+//     }
+// };
+// //copy
+// int main(){
+//     vector<int> v1;
+//     v1.push_back(2); v1.push_back(1);v1.push_back(5);
+    
+//     vector<int> v2;
+//     v2.resize(v1.size());
+
+//     copy(v1.begin(),v1.end(),v2.begin());
+//     for_each(v2.begin(),v2.end(),MyPrint());//2 1 5
+// }
+
+
+
+
+
+
+
+
+
+
 // //reverse
 // class MyPrint{
 //     public:
