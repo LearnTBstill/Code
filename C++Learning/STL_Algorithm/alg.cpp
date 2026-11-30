@@ -5,9 +5,32 @@
 #include<functional>
 #include<random>
 #include<ctime>
+#include<numeric>
 using namespace std;
 
-//
+//fill
+int main(){
+    vector<int> v;
+    v.resize(10);//十个0
+
+    //后期想重新填充
+    fill(v.begin(),v.end(),5);//十个5
+}
+
+
+
+
+
+
+// //accumulate
+// int main(){
+//     vector<int> v;
+//     for(int i=0;i<100;i++){
+//         v.push_back(i);
+//     }
+//     int num=accumulate(v.begin(),v.end(),5);
+//     cout<<num<<endl;//4955
+// }
 
 
 
