@@ -8,14 +8,49 @@
 #include<numeric>
 using namespace std;
 
-//fill
-int main(){
-    vector<int> v;
-    v.resize(10);//十个0
+//set_union
 
-    //后期想重新填充
-    fill(v.begin(),v.end(),5);//十个5
-}
+
+
+
+
+
+
+
+
+// //set_intersection
+// void MyPrint(int v){
+//     cout<<v<<" ";
+// }
+// int main(){
+//     vector<int> v1;vector<int> v2;
+//     for(int i=0;i<10;i++){
+//         v1.push_back(i);v2.push_back(i+5);
+//     }
+//     vector<int> Tar;
+//     //提前开辟空间
+//     Tar.resize(min(v1.size(),v2.size()));
+//     //交集
+//     vector<int>::iterator itend=set_intersection(v1.begin(),v1.end(),v2.begin(),v2.end(),Tar.begin());
+//     //遍历
+//     for_each(Tar.begin(),Tar.end(),MyPrint);//5 6 7 8 9 0 0 0 0 0
+//     cout<<endl;
+//     for_each(Tar.begin(),itend,MyPrint);//5 6 7 8 9
+// }
+
+
+
+
+
+
+// //fill
+// int main(){
+//     vector<int> v;
+//     v.resize(10);//十个0
+
+//     //后期想重新填充
+//     fill(v.begin(),v.end(),5);//十个5
+// }
 
 
 
