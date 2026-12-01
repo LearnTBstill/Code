@@ -8,8 +8,56 @@
 #include<numeric>
 using namespace std;
 
-//set_union
+void MyPrint(int v){
+    cout<<v<<" ";
+}
+//set_difference
+int main(){
+    vector<int> v1;vector<int> v2;
+    for(int i=0;i<10;i++){
+        v1.push_back(i);v2.push_back(i+5);
+    }
+    vector<int> Tar;
+    //提前开辟空间
+    Tar.resize(max(v1.size(),v2.size()));
 
+    //v1与v2差集
+    vector<int>::iterator ite1=set_difference(v1.begin(),v1.end(),v2.begin(),v2.end(),Tar.begin());
+    //遍历
+    for_each(Tar.begin(),ite1,MyPrint);//0 1 2 3 4
+    cout<<endl;
+
+    //v2与v1差集
+    vector<int>::iterator ite2=set_difference(v2.begin(),v2.end(),v1.begin(),v1.end(),Tar.begin());
+    //遍历
+    for_each(Tar.begin(),ite2,MyPrint);//10 11 12 13 14
+}
+
+
+
+
+
+
+
+
+
+// //set_union
+// void MyPrint(int v){
+//     cout<<v<<" ";
+// }
+// int main(){
+//     vector<int> v1;vector<int> v2;
+//     for(int i=0;i<5;i++){
+//         v1.push_back(i);v2.push_back(i-1);
+//     }
+//     vector<int> Tar;
+//     //提前开辟空间
+//     Tar.resize(v1.size()+v2.size());
+//     //并集
+//     vector<int>::iterator ite=set_union(v1.begin(),v1.end(),v2.begin(),v2.end(),Tar.begin());
+//     //遍历
+//     for_each(Tar.begin(),ite,MyPrint);//-1 0 1 2 3 4
+// }
 
 
 
